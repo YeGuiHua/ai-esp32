@@ -23,11 +23,11 @@ CmdWordDetect::~CmdWordDetect()
 
 void CmdWordDetect::cmd_word_detect_task()
 {
-    int afe_chunk_size = afe_iface_handle_->get_fetch_chunksize(afe_sr_data_);
-    char* mn_name = esp_srmodel_filter(models, ESP_MN_PREFIX, ESP_MN_CHINESE);
-    ESP_LOGI(TAG, "mn_name: %s", mn_name);
-    esp_mn_iface_t *multinet = esp_mn_handle_from_name(mn_name);
-    model_iface_data_t *model_data = multinet->create(mn_name, 3000);
+    // int afe_chunk_size = afe_iface_handle_->get_fetch_chunksize(afe_sr_data_);
+    // char* mn_name = esp_srmodel_filter(models, ESP_MN_PREFIX, ESP_MN_CHINESE);
+    // ESP_LOGI(TAG, "mn_name: %s", mn_name);
+    // esp_mn_iface_t *multinet = esp_mn_handle_from_name(mn_name);
+    // model_iface_data_t *model_data = multinet->create(mn_name, 3000);
 
-    esp_mn_commands_clear();
+    // esp_mn_commands_clear();
 }
