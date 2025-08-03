@@ -1,0 +1,32 @@
+menu "Board Configuration"
+
+    choice BOARD_TYPE
+        prompt "Board Type"
+        default BOARD_TYPE_UNO_DEV
+        config BOARD_TYPE_UNO_DEV
+            bool "Esp32-s3-UNO"
+    endchoice
+
+    choice PROTOCOL_TYPE
+        prompt "Protocol Type"
+        default PROTOCOL_TYPE_WEBSOCKET
+        help 
+            网络数据传输协议类型
+        config PROTOCOL_TYPE_WEBSOCKET
+            bool "WebSocket"
+    endchoice
+
+    config WEBSOCKET_URL
+    depends on PROTOCOL_TYPE_WEBSOCKET
+    string "WebSocket URL"
+    default "ws://192.168.31.71:8000/"
+
+endmenu
+
+menu "AP Configuration"
+
+    config ESP_AP_SSID
+        string "AP SSID"
+        default "ESP32S3_AP"
+
+endmenu
